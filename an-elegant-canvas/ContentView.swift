@@ -8,17 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @EnvironmentObject var model: CanvasModel
 
-#Preview {
-    ContentView()
+    var body: some View {
+        HSplitView {
+            PreviewWindowView()
+                .frame(minWidth: 560, maxWidth: .infinity, maxHeight: .infinity)
+
+            CanvasView(model: model)
+                .background(Color.white)
+                .frame(minWidth: 560, maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(minWidth: 1120, minHeight: 560)
+    }
 }
